@@ -1,0 +1,16 @@
+@model IEnumerable<Assembleias.Models.Post>
+@{
+    ViewData["Title"] = "Mensagens internas";
+}
+<h2>Mensagens internas</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Create")">Nova mensagem</a></p>
+
+<ul class="list-group">
+@foreach (var p in Model)
+{
+    <li class="list-group-item">
+        <div><strong>@(p.Autor?.NomeCompleto ?? p.Autor?.Email)</strong> — @p.CriadoEm.ToLocalTime()</div>
+        <div>@p.Conteudo</div>
+    </li>
+}
+</ul>

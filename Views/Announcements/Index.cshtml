@@ -1,0 +1,30 @@
+@model IEnumerable<Assembleias.Models.Announcement>
+@using Assembleias.Models
+@{
+    ViewData["Title"] = "Assembleias e Avisos";
+    bool podeCriar = User.IsInRole("Administrador") || User.IsInRole("Síndico");
+}
+<h2>Assembleias e Avisos</h2>
+
+@if (podeCriar)
+{
+    <p><a class="btn btn-primary" href="@Url.Action("Create")">Novo aviso/assembleia</a></p>
+}
+
+@foreach (var a in Model)
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>@a.Titulo</strong>
+            <span class="badge bg-secondary ms-2">@a.Tipo</span>
+        </div>
+        <div class="card-body">
+            <p>@a.Texto</p>
+            @if (a.Tipo == AnnouncementTipo.Assembleia && a.DataReuniao.HasValue)
+            {
+                <p><strong>Data da reunião:</strong> @a.DataReuniao.Value.ToLocalTime()</p>
+            }
+            <small class="text-muted">Criado em @a.CriadoEm.ToLocalTime()</small>
+        </div>
+    </div>
+}

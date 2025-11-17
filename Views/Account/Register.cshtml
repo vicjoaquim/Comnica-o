@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Cadastro";
+}
+<h2>Cadastro</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Nome completo</label>
+        <input name="nomeCompleto" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>E-mail</label>
+        <input name="email" type="email" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Senha</label>
+        <input name="senha" type="password" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Tipo de usuário</label>
+        <select name="tipoUsuario" class="form-control">
+            <option value="Morador">Morador</option>
+            <option value="Síndico">Síndico</option>
+            <option value="Administrador">Administrador</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">Registrar</button>
+</form>

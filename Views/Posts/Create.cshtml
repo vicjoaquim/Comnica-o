@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Nova mensagem";
+}
+<h2>Nova mensagem</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Conteúdo</label>
+        <textarea name="conteudo" class="form-control" rows="4" required></textarea>
+    </div>
+    <button class="btn btn-primary">Publicar</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Voltar</a>
+</form>

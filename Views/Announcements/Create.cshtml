@@ -1,0 +1,28 @@
+@using Assembleias.Models
+@{
+    ViewData["Title"] = "Novo aviso/assembleia";
+}
+<h2>Novo aviso/assembleia</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Título</label>
+        <input name="titulo" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Tipo</label>
+        <select name="tipo" class="form-control" required>
+            <option value="1">Assembleia</option>
+            <option value="2">Aviso</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Texto</label>
+        <textarea name="texto" class="form-control" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Data da reunião (somente se for Assembleia)</label>
+        <input name="dataReuniao" type="datetime-local" class="form-control" />
+    </div>
+    <button class="btn btn-primary">Publicar</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Voltar</a>
+</form>

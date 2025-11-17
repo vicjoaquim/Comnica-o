@@ -1,0 +1,108 @@
+@model Assembleias.Models.ComunicacaoViewModel
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Comunicação Interna";
+    var tipoUsuario = Context.Session.GetString("TipoUsuario");
+    var emailUsuario = User.Identity?.Name;
+}
+
+<h2 class="mb-4 text-primary">
+    <i class="fa-solid fa-comments"></i> Comunicação Interna
+</h2>
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<div class="row">
+    <!-- COLUNA ESQUERDA - MENSAGENS -->
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5 class="text-primary mb-0">
+                    <i class="fa-regular fa-message"></i> Mensagens dos Moradores
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="EnviarMensagem" class="mb-3">
+                    <textarea name="conteudo" class="form-control mb-2" rows="3" placeholder="Digite sua mensagem..." required></textarea>
+                    <button class="btn btn-primary w-100">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar
+                    </button>
+                </form>
+
+                @if (!Model.Mensagens.Any())
+                {
+                    <div class="text-center text-muted">Nenhuma mensagem ainda.</div>
+                }
+
+                @foreach (var msg in Model.Mensagens)
+                {
+                    <div class="card mb-3 p-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>@msg.Usuario?.NomeCompleto</strong><br />
+                                <small class="text-muted">@msg.DataEnvio.ToString("g")</small>
+                            </div>
+
+                            @if (msg.Usuario?.Email == emailUsuario || tipoUsuario == "Administrador" || tipoUsuario == "Síndico")
+                            {
+                                <form asp-action="ExcluirMensagem" method="post" style="margin:0;">
+                                    <input type="hidden" name="id" value="@msg.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" title="Excluir"
+                                            onclick="return confirm('Tem certeza que deseja excluir esta mensagem?');">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                        <p class="mt-2 mb-0">@msg.Conteudo</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- COLUNA DIREITA - ASSEMBLEIAS -->
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5 class="text-primary mb-0">
+                    <i class="fa-solid fa-bullhorn"></i> Assembleias e Avisos
+                </h5>
+            </div>
+            <div class="card-body">
+                @if (tipoUsuario == "Administrador" || tipoUsuario == "Síndico")
+                {
+                    <a asp-controller="Assembleia" asp-action="Create" class="btn btn-outline-primary w-100 mb-3">
+                        <i class="fa-solid fa-plus"></i> Nova Assembleia / Aviso
+                    </a>
+                }
+
+                @if (!Model.Assembleias.Any())
+                {
+                    <div class="text-center text-muted">Nenhuma assembleia ou aviso cadastrado.</div>
+                }
+
+                @foreach (var a in Model.Assembleias)
+                {
+                    <div class="card mb-3 p-3 border-start border-4 border-primary shadow-sm">
+                        <h6 class="text-primary mb-1">
+                            <i class="fa-solid fa-circle-info"></i> @a.Titulo
+                        </h6>
+                        <p class="mb-1">@a.Descricao</p>
+                        <small class="text-muted">
+                            <i class="fa-solid fa-calendar-day"></i> @a.Data.ToString("g")
+                        </small>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
